@@ -1,0 +1,74 @@
+﻿@model IEnumerable<LeaveManagementSystem.Models.ViewModels.ManageLeaveViewModel>
+@using LeaveManagementSystem.Models.enums
+
+<a asp-area="Manager" asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary">
+    <i class="bi bi-arrow-left"></i> Back to Dashboard
+</a>
+
+
+<center>
+    <div class="container mt-4">
+        <h2>Team Leave Requests</h2>
+    </div>
+</center>
+<hr />
+<br />
+
+<div class="container mt-4">
+    <table class="table table-bordered mb-4">
+        <thead>
+            <tr>
+                <th>Employee Name</th>
+                <th>Leave Type</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.EmployeeName</td>
+                    <td>@item.LeaveTypeName</td>
+                    <td>@item.StartDate.ToString("dd MMM yyyy")</td>
+                    <td>@item.EndDate.ToString("dd MMM yyyy")</td>
+                    <td>@item.Reason</td>
+                    <td>
+                        <span class="badge @(item.Status == LeaveRequestStatus.Pending ? "bg-warning" : item.Status == LeaveRequestStatus.Approved ? "bg-success" : "bg-danger")">
+                            @item.Status
+                        </span>
+                    </td>
+                    <td>
+                        @if (item.Status == LeaveRequestStatus.Pending)
+                        {
+                            <div class="mb-2">
+                                <form asp-action="Approve" asp-controller="ManageLeave" method="post" asp-route-id="@item.Id">
+                                    <input type="text" name="comments" placeholder="Add comment..." class="form-control mb-1" />
+                                    <button type="submit" class="btn btn-sm btn-success"
+                                            onsubmit="return confirm('Approve this leave request?')">
+                                        Approve
+                                    </button>
+                                </form>
+                            </div>
+                            <div>
+                                <form asp-action="Reject" asp-controller="ManageLeave" method="post" asp-route-id="@item.Id">
+                                    <input type="text" name="comments" placeholder="Add comment..." class="form-control mb-1" />
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        Reject
+                                    </button>
+                                </form>
+                            </div>
+                        }
+                        else
+                        {
+                            <span class="text-muted">@item.Comments</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

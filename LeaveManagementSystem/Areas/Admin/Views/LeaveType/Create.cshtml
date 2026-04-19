@@ -1,0 +1,23 @@
+﻿@model LeaveManagementSystem.Models.ViewModels.LeaveTypeViewModel
+
+<div class="container mt-4">
+    <form asp-action="Create" asp-controller="LeaveType" method="post" class="form-control">
+
+        <div class="form-group">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="DaysAllowed"></label>
+            <input asp-for="DaysAllowed" class="form-control" />
+            <span asp-validation-for="DaysAllowed" class="text-danger"></span>
+        </div>
+
+        <hr />
+        <button type="submit" class="btn btn-info" asp-controller="LeaveType">Add</button>
+        <a asp-action="Index" class="btn btn-secondary" asp-controller="LeaveType">Back</a>
+
+    </form>
+</div>

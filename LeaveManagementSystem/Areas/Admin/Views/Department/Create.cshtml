@@ -1,0 +1,17 @@
+﻿@model LeaveManagementSystem.Models.ViewModels.DepartmentViewModel
+
+<div class="container mt-4">
+    <form asp-action="Create" asp-controller="Department" method="post" class="form-control">
+
+        <div class="form-group">
+            <label asp-for="Name"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <hr />
+        <button type="submit" class="btn btn-info">Add</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+
+    </form>
+</div>

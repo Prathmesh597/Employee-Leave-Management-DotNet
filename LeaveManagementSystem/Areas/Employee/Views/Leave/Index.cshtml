@@ -1,0 +1,74 @@
+﻿@model IEnumerable<LeaveManagementSystem.Models.ViewModels.LeaveRequestViewModel>
+
+<a asp-area="Employee" asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary">
+    <i class="bi bi-arrow-left"></i> Back to Dashboard
+</a>
+
+
+<center>
+
+    <div class="container mt-4">
+        <h2>Your Applied Leaves</h2>
+    </div>
+</center>
+
+<hr />
+<br />
+<br />
+
+<a asp-action="Apply" asp-controller="Leave" class="btn btn-sm btn-info">Apply Leave</a>
+<hr />
+
+<div class="container mt-4">
+    <table class="table table-bordered mb-4">
+        <thead>
+            <tr>
+                <th>Leave Type</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Reason</th>
+                <th>Manager Comment</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            @{
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.LeaveTypeName</td>
+                        <td>@item.StartDate.ToString("dd MMM yyyy")</td>
+                        <td>@item.EndDate.ToString("dd MMM yyyy")</td>
+                        <td>@item.Reason</td>
+                        <td>@item.Comments</td>
+                        <td>
+                            <span class="badge @(item.Status == LeaveRequestStatus.Pending ? "bg-warning" : item.Status == LeaveRequestStatus.Approved ? "bg-success" : "bg-danger")">
+                                @item.Status
+                            </span>
+                        </td>
+
+                        <td>
+                            @if (item.Status == LeaveManagementSystem.Models.enums.LeaveRequestStatus.Pending)
+                            {
+                                <form asp-action="Cancel" method="post" asp-route-id="@item.Id"
+                                      onsubmit="return confirm('Cancel this leave request?')">
+                                    <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                                </form>
+                            }
+                        </td>
+
+                    </tr>
+                }
+            }
+
+        </tbody>
+
+    </table>
+</div>
+<hr class="alert-dark" />
+<br />
+<br />
+<br />

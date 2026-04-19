@@ -1,0 +1,62 @@
+﻿@model IEnumerable<LeaveManagementSystem.Models.ViewModels.LeaveTypeViewModel>
+
+<a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn btn-secondary">
+    <i class="bi bi-arrow-left"></i> Back to Dashboard
+</a>
+
+<center>
+    <div class="container mt-4">
+        <h2>Manage Your Leave Types Here</h2>
+    </div>
+</center>
+<hr />
+<br/>
+<br />
+<br />
+
+<a asp-action="Create" asp-controller="LeaveType" class="btn btn-sm btn-info">Add Leave Type</a>
+
+<hr />
+
+<div class="container mt-4">
+    <table class="table table-bordered mb-4"> 
+        <thead>
+            <tr>
+                <th>Leave Type Id</th>
+                <th>Leave Type Name</th>
+                <th>No. of Days Allowed</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            
+            @{
+                foreach(var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Name</td>
+                        <td>@item.DaysAllowed</td>
+
+                        <td>
+                            <form asp-action="Delete" asp-controller="LeaveType"  method="post" asp-route-id="@item.Id" onsubmit="return confirm('Are you sure want to Delete Leave Type?')">
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>  <span />
+                            </form>
+
+
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+
+                        </td>
+                    </tr>
+                }
+            }
+
+        </tbody>
+    
+</table>
+</div>
+<hr class="alert-dark"/>
+<br />
+<br />
+<br />

@@ -1,0 +1,83 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+@inject Microsoft.AspNetCore.Identity.UserManager<LeaveManagementSystem.Models.ApplicationUser> UserManager
+@{
+    var currentUser = await UserManager.GetUserAsync(User);
+}
+<div class="alert alert-primary d-flex align-items-center mb-4">
+    <i class="bi bi-person-circle fs-4 me-2"></i>
+    <span>Welcome back, <strong>@currentUser?.FirstName @currentUser?.LastName</strong>!</span>
+</div>
+
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col">
+            <h1 class="display-5">Admin Management Portal</h1>
+            <hr />
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Manage Users -->
+        <div class="col-md-6 col-lg-3">
+            <a asp-area="Admin" asp-controller="User" asp-action="Index" class="text-decoration-none">
+                <div class="card h-100 dashboard-card border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3 text-primary">
+                            <i class="bi bi-people-fill display-4"></i>
+                        </div>
+                        <h5 class="card-title text-dark">Manage Users</h5>
+                        <p class="card-text text-muted small">View, edit, and assign roles to employees.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Departments -->
+        <div class="col-md-6 col-lg-3">
+            <a asp-area="Admin" asp-controller="Department" asp-action="Index" class="text-decoration-none">
+                <div class="card h-100 dashboard-card border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3 text-success">
+                            <i class="bi bi-building-fill display-4"></i>
+                        </div>
+                        <h5 class="card-title text-dark">Departments</h5>
+                        <p class="card-text text-muted small">Organize your company structure and teams.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Leave Types -->
+        <div class="col-md-6 col-lg-3">
+            <a asp-area="Admin" asp-controller="LeaveType" asp-action="Index" class="text-decoration-none">
+                <div class="card h-100 dashboard-card border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3 text-warning">
+                            <i class="bi bi-calendar-check-fill display-4"></i>
+                        </div>
+                        <h5 class="card-title text-dark">Leave Types</h5>
+                        <p class="card-text text-muted small">Configure annual, sick, and unpaid leave rules.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Leave Records -->
+        <div class="col-md-6 col-lg-3">
+            <a asp-area="Admin" asp-controller="LeaveRecords" asp-action="Index" class="text-decoration-none">
+                <div class="card h-100 dashboard-card border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3 text-danger">
+                            <i class="bi bi-journal-text display-4"></i>
+                        </div>
+                        <h5 class="card-title text-dark">Leave Records</h5>
+                        <p class="card-text text-muted small">Access historical data for all employee leaves.</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
